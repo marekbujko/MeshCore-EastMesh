@@ -1,0 +1,1554 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Documentation for the EastMesh layer on top of MeshCore, including WiFi, MQTT, and release workflows">
+      
+      
+      
+        <link rel="canonical" href="https://xjarid.github.io/MeshCore-EastMesh/api/">
+      
+      
+        <link rel="prev" href="../web-panel/">
+      
+      
+        <link rel="next" href="../local-builds/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../_assets/xjarid.svg">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>Repeater API - MeshCore EastMesh Docs</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../_stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#repeater-web-api" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href=".." title="MeshCore EastMesh Docs" class="md-header__button md-logo" aria-label="MeshCore EastMesh Docs" data-md-component="logo">
+      
+  <img src="../_assets/xjarid.svg" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            MeshCore EastMesh Docs
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Repeater API
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/xJARiD/MeshCore-EastMesh" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    xJARiD/MeshCore-EastMesh
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="MeshCore EastMesh Docs" class="md-nav__button md-logo" aria-label="MeshCore EastMesh Docs" data-md-component="logo">
+      
+  <img src="../_assets/xjarid.svg" alt="logo">
+
+    </a>
+    MeshCore EastMesh Docs
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/xJARiD/MeshCore-EastMesh" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    xJARiD/MeshCore-EastMesh
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../boards/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Boards
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../releases/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Releases
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../observer/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Observer
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../observer-mqtt-bridge/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Observer MQTT Bridge
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../room-server/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Room Server
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../migration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Migration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../web-panel/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Web Panel
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Repeater API
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Repeater API
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#start-here" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Start Here
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#scope-and-availability" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Scope And Availability
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#base-url" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Base URL
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#authentication" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Authentication
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#performance-guidance" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Performance Guidance
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#endpoints" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Endpoints
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Endpoints">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#post-login" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        POST /login
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#get-apisession" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        GET /api/session
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#post-apicommand" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        POST /api/command
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#post-apifirmware-update" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        POST /api/firmware-update
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#get-apistats" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        GET /api/stats
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#get-apistatsseriesname" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        GET /api/stats?series=&lt;name&gt;
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#get-apistatsviewlegacy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        GET /api/stats?view=legacy
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#common-use-cases" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Common Use Cases
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Common Use Cases">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-remote-cli-access" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Remote CLI Access
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-build-a-lightweight-status-dashboard" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Build A Lightweight Status Dashboard
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3-reuse-the-api-for-quick-health-checks" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Reuse The API For Quick Health Checks
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#4-remote-admin-actions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Remote Admin Actions
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#5-remote-configuration-helpers" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Remote Configuration Helpers
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#example-script" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Example Script
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#room-server-builds" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Room Server Builds
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#error-cases" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Error Cases
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#practical-recommendations" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Practical Recommendations
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../local-builds/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Local Builds
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../custom-cli/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CLI Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#start-here" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Start Here
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#scope-and-availability" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Scope And Availability
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#base-url" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Base URL
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#authentication" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Authentication
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#performance-guidance" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Performance Guidance
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#endpoints" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Endpoints
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Endpoints">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#post-login" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        POST /login
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#get-apisession" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        GET /api/session
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#post-apicommand" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        POST /api/command
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#post-apifirmware-update" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        POST /api/firmware-update
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#get-apistats" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        GET /api/stats
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#get-apistatsseriesname" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        GET /api/stats?series=&lt;name&gt;
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#get-apistatsviewlegacy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        GET /api/stats?view=legacy
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#common-use-cases" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Common Use Cases
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Common Use Cases">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-remote-cli-access" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Remote CLI Access
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-build-a-lightweight-status-dashboard" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Build A Lightweight Status Dashboard
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3-reuse-the-api-for-quick-health-checks" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Reuse The API For Quick Health Checks
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#4-remote-admin-actions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Remote Admin Actions
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#5-remote-configuration-helpers" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Remote Configuration Helpers
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#example-script" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Example Script
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#room-server-builds" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Room Server Builds
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#error-cases" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Error Cases
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#practical-recommendations" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Practical Recommendations
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+    <a href="https://github.com/xJARiD/MeshCore-EastMesh/edit/main/eastmesh-docs/api.md" title="Edit this page" class="md-content__button md-icon" rel="edit">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M10 20H6V4h7v5h5v3.1l2-2V8l-6-6H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h4zm10.2-7c.1 0 .3.1.4.2l1.3 1.3c.2.2.2.6 0 .8l-1 1-2.1-2.1 1-1c.1-.1.2-.2.4-.2m0 3.9L14.1 23H12v-2.1l6.1-6.1z"/></svg>
+    </a>
+  
+  
+
+
+<h1 id="repeater-web-api">Repeater Web API</h1>
+<p>This page documents the local HTTPS API exposed by EastMesh <code>*_repeater_observer</code> builds that support the web panel.</p>
+<p>It is intended for:</p>
+<ul>
+<li>lightweight automation on your local network</li>
+<li>dashboards or scripts that need current repeater status</li>
+<li>remote CLI access through the same authenticated path used by the web panel</li>
+</ul>
+<p>This is not a cloud API and not a separate backend service. The repeater firmware serves it directly.</p>
+<h2 id="start-here">Start Here</h2>
+<p>You do not need this page for normal EastMesh use. Use the <a href="../web-panel/">Repeater Web Panel</a> if you just want to configure or check a repeater in a browser.</p>
+<p>Use this page when you want a local script, dashboard, or home-lab tool to talk directly to the repeater.</p>
+<p>The simplest useful API flow is:</p>
+<ol>
+<li>log in with the repeater admin password</li>
+<li>save the returned token</li>
+<li>send a CLI command through <code>/api/command</code></li>
+</ol>
+<pre><code class="language-bash">TOKEN=$(curl -sk -X POST https://&lt;repeater-ip&gt;/login --data '&lt;admin-password&gt;')
+
+curl -sk https://&lt;repeater-ip&gt;/api/command \
+  -H &quot;X-Auth-Token: $TOKEN&quot; \
+  --data 'get mqtt.status'
+</code></pre>
+<h2 id="scope-and-availability">Scope And Availability</h2>
+<p>The API is available only when:</p>
+<ul>
+<li>you are running a supported <code>*_repeater_observer</code> firmware build, any of its <code>_espnow</code> / <code>_mqtt_bridge</code> variants, or a <code>*_room_server_mqtt_bridge</code> build</li>
+<li>the repeater web panel is enabled and running</li>
+<li>you can reach the repeater over the local network</li>
+<li>you have authenticated with the repeater admin password</li>
+</ul>
+<p>The API is intended for trusted local-network administration. Do not expose it directly to the public internet.</p>
+<h2 id="base-url">Base URL</h2>
+<p>Use the repeater's local HTTPS address:</p>
+<pre><code class="language-text">https://&lt;repeater-ip&gt;/
+</code></pre>
+<p>Example:</p>
+<pre><code class="language-text">https://192.168.1.123/
+</code></pre>
+<h2 id="authentication">Authentication</h2>
+<p>The API uses the same admin password as the repeater CLI and web panel.</p>
+<ol>
+<li><code>POST</code> the password to <code>/login</code></li>
+<li>store the returned session token</li>
+<li>send that token in the <code>X-Auth-Token</code> header on later requests</li>
+</ol>
+<p>Example:</p>
+<pre><code class="language-bash">TOKEN=$(curl -sk -X POST https://&lt;repeater-ip&gt;/login --data '&lt;admin-password&gt;')
+</code></pre>
+<p>Use the token:</p>
+<pre><code class="language-bash">curl -sk https://&lt;repeater-ip&gt;/api/stats -H &quot;X-Auth-Token: $TOKEN&quot;
+</code></pre>
+<p>Notes:</p>
+<ul>
+<li>the repeater uses a self-signed certificate, so most tools will need <code>-k</code> or equivalent</li>
+<li>if the session expires or is locked, requests return <code>401 Unauthorized</code></li>
+<li>logging in again gives you a fresh token</li>
+</ul>
+<h2 id="performance-guidance">Performance Guidance</h2>
+<p>The API runs on the repeater itself, so polling frequency matters.</p>
+<p>If the repeater is also running two MQTT connections, avoid frequent API polling. The current EastMesh usage pattern is:</p>
+<ul>
+<li><code>60</code> second polling for stats</li>
+<li>on-demand requests for everything else</li>
+</ul>
+<p>That is the recommended baseline if you want to avoid overloading the board. Keep the request rate low, avoid bursty polling, and prefer manual refresh or event-triggered reads for heavier operations.</p>
+<p>Recommended practice:</p>
+<ul>
+<li>poll <code>/api/stats</code> no more than once per minute</li>
+<li>avoid scraping multiple endpoints in parallel</li>
+<li>use on-demand calls for configuration reads and CLI actions</li>
+<li>close out your session when you are finished and stop polling when not actively using the data</li>
+</ul>
+<h2 id="endpoints">Endpoints</h2>
+<h3 id="post-login"><code>POST /login</code></h3>
+<p>Authenticate with the repeater admin password.</p>
+<p>Request body:</p>
+<pre><code class="language-text">&lt;admin-password&gt;
+</code></pre>
+<p>Response:</p>
+<ul>
+<li>plain-text session token on success</li>
+<li><code>401</code> on bad password</li>
+</ul>
+<p>Example:</p>
+<pre><code class="language-bash">curl -sk -X POST https://&lt;repeater-ip&gt;/login --data '&lt;admin-password&gt;'
+</code></pre>
+<h3 id="get-apisession"><code>GET /api/session</code></h3>
+<p>Check whether a stored session token is still valid.</p>
+<p>Headers:</p>
+<pre><code class="language-text">X-Auth-Token: &lt;token&gt;
+</code></pre>
+<p>Response:</p>
+<ul>
+<li>JSON <code>{"authenticated":true}</code> on success</li>
+<li><code>401 Unauthorized</code> if the token is missing or stale after lock, restart, or reflash</li>
+</ul>
+<h3 id="post-apicommand"><code>POST /api/command</code></h3>
+<p>Run a repeater CLI command remotely.</p>
+<p>Headers:</p>
+<pre><code class="language-text">X-Auth-Token: &lt;token&gt;
+</code></pre>
+<p>Request body:</p>
+<pre><code class="language-text">get wifi.status
+</code></pre>
+<p>Response:</p>
+<ul>
+<li>plain-text CLI output</li>
+<li><code>OK</code> if a command succeeds without returning text</li>
+</ul>
+<p>Example:</p>
+<pre><code class="language-bash">curl -sk https://&lt;repeater-ip&gt;/api/command \
+  -H &quot;X-Auth-Token: $TOKEN&quot; \
+  --data 'get wifi.status'
+</code></pre>
+<h3 id="post-apifirmware-update"><code>POST /api/firmware-update</code></h3>
+<p>Upload an app firmware <code>.bin</code> through the HTTPS web panel and reboot after a successful update.</p>
+<p>Headers:</p>
+<pre><code class="language-text">X-Auth-Token: &lt;token&gt;
+X-Firmware-MD5: &lt;32-character md5&gt;
+Content-Type: application/octet-stream
+</code></pre>
+<p>Request body:</p>
+<pre><code class="language-text">raw firmware .bin bytes
+</code></pre>
+<p>Response:</p>
+<ul>
+<li><code>OK</code> after the firmware is written and the reboot is scheduled</li>
+<li><code>401 Unauthorized</code> if the token is missing or stale</li>
+<li><code>400</code> or <code>500</code> if the upload or firmware verification fails</li>
+</ul>
+<h3 id="get-apistats"><code>GET /api/stats</code></h3>
+<p>Fetch the current summary payload used by the dedicated <code>/stats</code> page.</p>
+<p>Headers:</p>
+<pre><code class="language-text">X-Auth-Token: &lt;token&gt;
+</code></pre>
+<p>Example:</p>
+<pre><code class="language-bash">curl -sk https://&lt;repeater-ip&gt;/api/stats \
+  -H &quot;X-Auth-Token: $TOKEN&quot;
+</code></pre>
+<p>Notes:</p>
+<ul>
+<li>this summary view is also what the repo's web panel requests first before loading trend series</li>
+<li>if <code>web.stats</code> is disabled, the endpoint returns <code>503 Service Unavailable</code></li>
+<li>supported boards may also include an optional <code>sensors</code> object in the summary payload for current GPS and environmental telemetry</li>
+<li>the <code>core</code> object includes raw <code>battery_mv</code>, board-reported <code>battery_pct</code> when available, a UI-ready <code>battery_display_pct</code>, and board-specific <code>battery_min_mv</code> / <code>battery_max_mv</code> range hints used by <code>/stats</code> when the board does not expose its own battery percentage</li>
+</ul>
+<h3 id="get-apistatsseriesname"><code>GET /api/stats?series=&lt;name&gt;</code></h3>
+<p>Fetch one trend series.</p>
+<p>Supported series:</p>
+<ul>
+<li><code>battery</code></li>
+<li><code>memory</code></li>
+<li><code>signal</code></li>
+<li><code>noise_floor</code></li>
+<li><code>packets</code></li>
+<li><code>voltage</code></li>
+<li><code>sensor_temp</code></li>
+<li><code>humidity</code></li>
+<li><code>pressure</code></li>
+<li><code>pressure_altitude</code></li>
+<li><code>mcu_temp</code></li>
+<li><code>gps_altitude</code></li>
+<li><code>gps_satellites</code></li>
+</ul>
+<p>Example:</p>
+<pre><code class="language-bash">curl -sk &quot;https://&lt;repeater-ip&gt;/api/stats?series=memory&quot; \
+  -H &quot;X-Auth-Token: $TOKEN&quot;
+</code></pre>
+<p>Notes:</p>
+<ul>
+<li>use <code>?series=battery</code>, not just <code>?series</code></li>
+<li>the built-in web panel loads these series sequentially rather than all at once to keep board memory pressure lower</li>
+<li>environment series are included only when the board reports those readings; if a series has no captured points yet, it returns an empty <code>points</code> array and <code>current:null</code></li>
+</ul>
+<h3 id="get-apistatsviewlegacy"><code>GET /api/stats?view=legacy</code></h3>
+<p>Fetch the older bundle-style stats payload.</p>
+<p>Example:</p>
+<pre><code class="language-bash">curl -sk &quot;https://&lt;repeater-ip&gt;/api/stats?view=legacy&quot; \
+  -H &quot;X-Auth-Token: $TOKEN&quot;
+</code></pre>
+<p>This exists for compatibility and troubleshooting. For new integrations, prefer the summary endpoint plus specific <code>series</code> requests.</p>
+<h2 id="common-use-cases">Common Use Cases</h2>
+<h3 id="1-remote-cli-access">1. Remote CLI Access</h3>
+<p><code>/api/command</code> is the most flexible endpoint. It lets you run the same CLI commands accepted by the repeater.</p>
+<p>Examples:</p>
+<ul>
+<li><code>get wifi.status</code></li>
+<li><code>get mqtt.status</code></li>
+<li><code>get web.status</code></li>
+<li><code>get web.stats.status</code></li>
+<li><code>get repeat</code></li>
+<li><code>get radio</code></li>
+</ul>
+<p>This is useful for:</p>
+<ul>
+<li>remote diagnostics from a laptop or phone</li>
+<li>simple scripts that collect operational state</li>
+<li>admin tools that want to reuse existing CLI behaviour instead of adding new firmware endpoints</li>
+</ul>
+<p>Example:</p>
+<pre><code class="language-bash">curl -sk https://&lt;repeater-ip&gt;/api/command \
+  -H &quot;X-Auth-Token: $TOKEN&quot; \
+  --data 'get mqtt.status'
+</code></pre>
+<h3 id="2-build-a-lightweight-status-dashboard">2. Build A Lightweight Status Dashboard</h3>
+<p>Use <code>/api/stats</code> for summary information and one <code>series</code> call at a time for trend lines.</p>
+<p>Recommended pattern:</p>
+<ol>
+<li>fetch <code>/api/stats</code></li>
+<li>render current service state and summary fields</li>
+<li>fetch one trend series only when needed</li>
+<li>refresh at <code>60</code> second intervals, or slower if the repeater is busy</li>
+</ol>
+<p>This is the same basic pattern used by the built-in <code>/stats</code> page.</p>
+<h3 id="3-reuse-the-api-for-quick-health-checks">3. Reuse The API For Quick Health Checks</h3>
+<p>Because <code>/api/command</code> returns CLI output directly, it works well for small operational checks in scripts or home-lab monitoring.</p>
+<p>Examples:</p>
+<ul>
+<li>confirm the repeater still has Wi-Fi</li>
+<li>check MQTT broker connection state</li>
+<li>verify that the web panel is enabled before attempting stats reads</li>
+<li>confirm current radio settings before applying changes</li>
+</ul>
+<p>Example:</p>
+<pre><code class="language-bash">curl -sk https://&lt;repeater-ip&gt;/api/command \
+  -H &quot;X-Auth-Token: $TOKEN&quot; \
+  --data 'get web.status'
+</code></pre>
+<h3 id="4-remote-admin-actions">4. Remote Admin Actions</h3>
+<p>The web panel also uses <code>/api/command</code> for operator actions, not just read-only queries.</p>
+<p>Examples:</p>
+<ul>
+<li><code>advert</code></li>
+<li><code>reboot</code></li>
+<li><code>start ota</code></li>
+<li><code>time &lt;epoch&gt;</code></li>
+<li><code>time.force &lt;epoch&gt;</code></li>
+</ul>
+<p>These are powerful commands. Treat them the same way you would treat direct serial CLI access.</p>
+<p>Example:</p>
+<pre><code class="language-bash">curl -sk https://&lt;repeater-ip&gt;/api/command \
+  -H &quot;X-Auth-Token: $TOKEN&quot; \
+  --data 'advert'
+</code></pre>
+<h3 id="5-remote-configuration-helpers">5. Remote Configuration Helpers</h3>
+<p>The web panel saves settings by generating CLI commands and sending them through <code>/api/command</code>.</p>
+<p>That means your own tools can do the same for EastMesh-specific settings such as:</p>
+<ul>
+<li>repeater identity fields</li>
+<li>owner info</li>
+<li>MQTT broker toggles</li>
+<li>EastMesh MQTT owner metadata</li>
+<li>radio settings supported by the repeater CLI</li>
+</ul>
+<p>This is a practical way to automate setup while preserving existing CLI semantics.</p>
+<h2 id="example-script">Example Script</h2>
+<p>This shell example logs in, fetches summary stats, fetches one trend series, and runs a CLI command:</p>
+<pre><code class="language-bash">#!/usr/bin/env bash
+set -euo pipefail
+
+BASE_URL=&quot;https://192.168.1.123&quot;
+PASSWORD=&quot;your-admin-password&quot;
+
+TOKEN=$(curl -sk -X POST &quot;$BASE_URL/login&quot; --data &quot;$PASSWORD&quot;)
+
+echo &quot;Summary:&quot;
+curl -sk &quot;$BASE_URL/api/stats&quot; \
+  -H &quot;X-Auth-Token: $TOKEN&quot;
+
+echo
+echo &quot;Memory trend:&quot;
+curl -sk &quot;$BASE_URL/api/stats?series=memory&quot; \
+  -H &quot;X-Auth-Token: $TOKEN&quot;
+
+echo
+echo &quot;MQTT status:&quot;
+curl -sk &quot;$BASE_URL/api/command&quot; \
+  -H &quot;X-Auth-Token: $TOKEN&quot; \
+  --data 'get mqtt.status'
+</code></pre>
+<h2 id="room-server-builds">Room Server Builds</h2>
+<p><code>*_room_server_mqtt_bridge</code> builds serve the same API with the room server admin password:</p>
+<ul>
+<li><code>POST /login</code>, <code>GET /api/session</code>, <code>POST /api/command</code>, and <code>POST /api/firmware-update</code> work as described above.</li>
+<li><code>GET /api/stats?view=legacy</code> returns the Wi-Fi, core, radio, packet, and memory bundle.</li>
+<li><code>GET /api/stats</code> and <code>GET /api/stats?series=&lt;name&gt;</code> return <code>503 Stats disabled</code>, because room servers do not keep stats history.</li>
+</ul>
+<p>Useful room server commands through <code>/api/command</code> include <code>get bridge.status</code>, <code>get bridge.sync</code>, <code>get mqtt.client_env</code>, and <code>room.post &lt;text&gt;</code>:</p>
+<pre><code class="language-bash">curl -sk https://&lt;room-ip&gt;/api/command -H &quot;X-Auth-Token: $TOKEN&quot; --data 'get bridge.sync'
+</code></pre>
+<p><code>room.post</code> publishes to every room server on the same topic. Use it deliberately.</p>
+<h2 id="error-cases">Error Cases</h2>
+<p>Common responses:</p>
+<ul>
+<li><code>401 Unauthorized</code>: missing or expired token</li>
+<li><code>503 Service Unavailable</code>: stats are disabled</li>
+<li><code>404 No stats data</code>: requested stats payload could not be built</li>
+<li><code>400 Bad request</code>: malformed login or command request body</li>
+</ul>
+<p>If stats requests fail:</p>
+<ol>
+<li>confirm the web panel is enabled</li>
+<li>confirm <code>web.stats</code> is enabled</li>
+<li>confirm the session token is still valid</li>
+<li>reduce polling frequency if the board is under memory pressure</li>
+</ol>
+<h2 id="practical-recommendations">Practical Recommendations</h2>
+<ul>
+<li>prefer <code>/api/command</code> when you need exact CLI parity</li>
+<li>prefer <code>/api/stats</code> for dashboards and trend views</li>
+<li>keep polling conservative, especially on repeaters with two active MQTT connections</li>
+<li>if you are finished with troubleshooting, consider disabling the web panel with <code>set web off</code> to maximise heap headroom on constrained boards</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["content.action.edit", "content.code.copy", "search.highlight", "search.suggest"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>
